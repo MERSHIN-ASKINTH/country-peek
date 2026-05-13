@@ -132,3 +132,55 @@
     grid-template-columns: 1fr;
   }
 }
+.header {
+  background: var(--header-bg);
+}
+
+.card,
+.search-bar__input,
+.filter-bar select,
+.back-btn {
+  background: var(--card-bg);
+  color: var(--text);
+  border-color: var(--input-border);
+}
+
+.country-page,
+.home {
+  color: var(--text);
+}
+
+.border-badge {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--input-border);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 16px;
+  padding: 0 0 24px 0;
+  flex-wrap: wrap;
+}
+
+.filter-bar select {
+  padding: 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.theme-toggle {
+  background: white;
+  color: #111827;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .theme-toggle {
+  background: #374151;
+  color: #f9fafb;
+}
