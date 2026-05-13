@@ -7,9 +7,8 @@ import NotFound from './pages/NotFound'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Header />
-
+<BrowserRouter basename="/country-peek">     
+ <Header />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

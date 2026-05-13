@@ -1,16 +1,40 @@
-# React + Vite
+# CountryPeek
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React application for searching and exploring country information using the RestCountries API.
 
-Currently, two official plugins are available:
+## Live Demo
+https://YOUR_USERNAME.github.io/country-peek/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Search countries by name with live debounced results
+- Filter countries by region
+- Sort by name (A–Z) and population (High–Low)
+- View detailed country information
+- Dark and light theme toggle
+- Save countries to a persistent Favourites list using localStorage
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- React Router DOM
+- React Context API
+- useReducer
+- CSS Custom Properties
+- RestCountries API
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
+
+```bash
+npm install
+npm run dev
+
+---
+
+# ✅ Step 9: Install GitHub Pages Package
+
+Open your terminal and run:
+
+```bash
+npm install --save-dev gh-pages

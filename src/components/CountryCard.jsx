@@ -2,8 +2,14 @@ import { Link } from 'react-router-dom'
 import { useFavourites } from '../context/FavouritesContext'
 
 function CountryCard({ country }) {
-  const { name, flags, population, region, capital, cca3 } =
-    country
+  const {
+    name,
+    flags,
+    population,
+    region,
+    capital,
+    cca3,
+  } = country
 
   const { favourites, dispatch } = useFavourites()
 
@@ -32,7 +38,7 @@ function CountryCard({ country }) {
     <Link to={`/country/${cca3}`} className="card">
       <img
         src={flags.svg}
-        alt={`${name.common} flag`}
+        alt={`Flag of ${name.common}`}
         className="card__flag"
       />
 
@@ -60,6 +66,12 @@ function CountryCard({ country }) {
             isSaved ? 'fav-btn--saved' : ''
           }`}
           onClick={handleFavouriteClick}
+          aria-label={
+            isSaved
+              ? `Remove ${name.common} from favourites`
+              : `Save ${name.common} to favourites`
+          }
+          aria-pressed={isSaved}
         >
           {isSaved ? '♥ Saved' : '♡ Save'}
         </button>

@@ -19,7 +19,9 @@ function CountryPage() {
     )
   }
 
-  if (!country) return null
+  if (!country) {
+    return null
+  }
 
   const {
     name,
@@ -38,7 +40,9 @@ function CountryPage() {
     : []
 
   const currencyList = currencies
-    ? Object.values(currencies).map((c) => c.name)
+    ? Object.values(currencies).map(
+        (currency) => currency.name
+      )
     : []
 
   return (
@@ -53,7 +57,7 @@ function CountryPage() {
       <div className="country-page__layout">
         <img
           src={flags.svg}
-          alt={`${name.common} flag`}
+          alt={`Flag of ${name.common}`}
           className="country-page__flag"
         />
 
@@ -68,31 +72,59 @@ function CountryPage() {
 
           <div className="country-page__details">
             <div>
-              <p><strong>Population:</strong> {population.toLocaleString()}</p>
-              <p><strong>Region:</strong> {region}</p>
-              <p><strong>Subregion:</strong> {subregion}</p>
-              <p><strong>Capital:</strong> {capital?.[0] ?? 'N/A'}</p>
+              <p>
+                <strong>Population:</strong>{' '}
+                {population.toLocaleString()}
+              </p>
+
+              <p>
+                <strong>Region:</strong> {region}
+              </p>
+
+              <p>
+                <strong>Subregion:</strong>{' '}
+                {subregion ?? 'N/A'}
+              </p>
+
+              <p>
+                <strong>Capital:</strong>{' '}
+                {capital?.[0] ?? 'N/A'}
+              </p>
             </div>
 
             <div>
-              <p><strong>Languages:</strong> {languageList.join(', ')}</p>
-              <p><strong>Currencies:</strong> {currencyList.join(', ')}</p>
+              <p>
+                <strong>Languages:</strong>{' '}
+                {languageList.length > 0
+                  ? languageList.join(', ')
+                  : 'N/A'}
+              </p>
+
+              <p>
+                <strong>Currencies:</strong>{' '}
+                {currencyList.length > 0
+                  ? currencyList.join(', ')
+                  : 'N/A'}
+              </p>
             </div>
           </div>
 
-          {borders && borders.length > 0 && (
-            <div>
-              <h4>Border Countries:</h4>
-              {borders.map((border) => (
+          <div>
+            <h4>Border Countries:</h4>
+
+            {borders && borders.length > 0 ? (
+              borders.map((border) => (
                 <span
                   key={border}
                   className="border-badge"
                 >
                   {border}
                 </span>
-              ))}
-            </div>
-          )}
+              ))
+            ) : (
+              <p>N/A</p>
+            )}
+          </div>
         </div>
       </div>
     </div>

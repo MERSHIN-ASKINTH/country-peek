@@ -13,7 +13,8 @@ function Home() {
   const [sortBy, setSortBy] = useState('')
 
   useEffect(() => {
-    if (!query) {
+    // Ignore empty or spaces-only input
+    if (!query.trim()) {
       setCountries([])
       setError(null)
       setRegion('All')
@@ -24,7 +25,9 @@ function Home() {
     const timer = setTimeout(() => {
       setLoading(true)
 
-      fetch(`https://restcountries.com/v3.1/name/${query}`)
+      fetch(
+        `https://restcountries.com/v3.1/name/${query.trim()}`
+      )
         .then((res) => {
           if (!res.ok) {
             throw new Error('Not found')
@@ -68,6 +71,13 @@ function Home() {
       return 0
     })
 
+  const noRegionResults =
+    query.trim() &&
+    !loading &&
+    !error &&
+    countries.length > 0 &&
+    displayed.length === 0
+
   return (
     <div className="home">
       <SearchBar
@@ -94,6 +104,12 @@ function Home() {
         </p>
       )}
 
+      {noRegionResults && (
+        <p className="home__status">
+          No countries found for this region.
+        </p>
+      )}
+
       {!loading &&
         !error &&
         displayed.length > 0 && (
@@ -107,7 +123,7 @@ function Home() {
           </div>
         )}
 
-      {!loading && !error && !query && (
+      {!loading && !error && !query.trim() && (
         <p className="home__status">
           Start searching to explore countries.
         </p>
