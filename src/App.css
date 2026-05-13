@@ -182,3 +182,17 @@
     border-right-color: var(--border);
   }
 }
+.fav-btn {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 6px 0;
+  color: #666;
+  font-weight: 600;
+}
+
+.fav-btn--saved {
+  color: #dc2626;
+}
